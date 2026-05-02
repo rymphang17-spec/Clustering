@@ -72,6 +72,7 @@ class FileScanner:
             return {
                 'path': str(file_path),
                 'name': file_path.name,
+                'filename': file_path.stem,
                 'extension': ext,
                 'size_bytes': stat.st_size,
                 'created': stat.st_ctime,

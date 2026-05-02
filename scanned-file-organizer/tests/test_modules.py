@@ -131,6 +131,17 @@ class TestClusterGenerator(unittest.TestCase):
         self.assertEqual(len(clusters), 1)
         self.assertEqual(len(clusters[0]), 1)
 
+    def test_transitive_clustering(self):
+        """Test that transitive similarity forms a single cluster."""
+        files = [
+            {'name': 'invoice_a.pdf', 'keywords': {'invoice', 'customer'}, 'fields': {'customer_id': ['CUST1']}, 'filename': 'invoice_a'},
+            {'name': 'invoice_b.pdf', 'keywords': {'invoice', 'payment'}, 'fields': {'customer_id': ['CUST1']}, 'filename': 'invoice_b'},
+            {'name': 'receipt_c.pdf', 'keywords': {'receipt', 'payment'}, 'fields': {'customer_id': ['CUST1']}, 'filename': 'receipt_c'}
+        ]
+        clusters = self.generator.generate_clusters(files)
+        self.assertEqual(len(clusters), 1)
+        self.assertEqual(len(clusters[0]), 3)
+
 
 class TestExporter(unittest.TestCase):
     """Tests for export module."""

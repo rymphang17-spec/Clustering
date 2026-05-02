@@ -116,6 +116,7 @@ The web application provides:
 - **Drag & drop file upload** with progress indicators
 - **Interactive threshold slider** with real-time feedback
 - **Visual results dashboard** with summary statistics
+- **Manual cluster review** for fine-tuning group assignments
 - **Downloadable reports** in multiple formats
 - **Organized file browser** to view folder structure
 - **Responsive design** that works on desktop and mobile

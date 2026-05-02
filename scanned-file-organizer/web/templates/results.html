@@ -88,6 +88,12 @@
                             <i class="fas fa-file-alt"></i> Text Report
                         </a>
                     </div>
+                    <div class="col-md-3">
+                        <a href="{{ url_for('review_clusters', session_id=session_id) }}"
+                           class="btn btn-outline-secondary w-100">
+                            <i class="fas fa-edit"></i> Review Clusters
+                        </a>
+                    </div>
                     {% if 'organized' in results.exports %}
                     <div class="col-md-3">
                         <a href="{{ url_for('view_organized', session_id=session_id) }}"

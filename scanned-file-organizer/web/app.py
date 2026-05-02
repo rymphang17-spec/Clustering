@@ -168,10 +168,10 @@ def upload_files():
 
     try:
         # Process files
-        results = process_files(uploaded_files, str(results_dir), threshold, organize_files)
+        results, storage = process_files(uploaded_files, str(results_dir), threshold, organize_files)
 
         # Store results in database
-        store_processing_results(session_id, uploaded_files, results, threshold)
+        store_processing_results(session_id, uploaded_files, storage, threshold)
 
         # Store results in session for display
         session['results'] = results
@@ -305,12 +305,41 @@ def process_files(file_paths, output_dir, threshold=0.5, organize_files=False):
     cluster_generator = ClusterGenerator(threshold=threshold)
     clusters = cluster_generator.generate_clusters(enriched_files)
 
-    # Add cluster metadata
-    for cluster in clusters:
-        if cluster:
-            metadata = cluster_generator.generate_cluster_labels(cluster)
-            for file in cluster:
-                file['_cluster_metadata'] = metadata
+    # Build file metadata and cluster summaries for storage
+    file_data = []
+    cluster_data = []
+    file_data_map = {}
+
+    # Build a base file lookup with metadata
+    for file in valid_files:
+        file_data_map[file['path']] = {
+            'path': file['path'],
+            'name': file['name'],
+            'file_size': file['size_bytes'],
+            'extension': file['extension'],
+            'ocr_text': None,
+            'extracted_metadata': {}
+        }
+
+    for cluster_id, cluster in enumerate(clusters):
+        metadata = cluster_generator.generate_cluster_labels(cluster)
+        cluster_files = []
+        for file in cluster:
+            file['_cluster_metadata'] = metadata
+            file_data_map[file['path']]['ocr_text'] = file.get('text', '')
+            file_data_map[file['path']]['extracted_metadata'] = file.get('fields', {})
+            file_data_map[file['path']]['cluster_id'] = cluster_id
+            cluster_files.append({'path': file['path'], 'name': file['name']})
+
+        cluster_data.append({
+            'cluster_id': cluster_id,
+            'label': metadata.get('label', f'Cluster {cluster_id}'),
+            'size': len(cluster),
+            'common_fields': metadata.get('common_values', {}),
+            'files': cluster_files
+        })
+
+    file_data = list(file_data_map.values())
 
     # Export results
     results = {
@@ -339,7 +368,150 @@ def process_files(file_paths, output_dir, threshold=0.5, organize_files=False):
         results['exports']['organized'] = 'organized_files'
         results['organized_stats'] = org_results
 
-    return results
+    # Return both summary results and full data for storage
+    storage = {
+        'clusters_data': cluster_data,
+        'file_data': file_data
+    }
+
+    return results, storage
+
+
+def get_processing_session(session_id):
+    """Retrieve a processing session by session_id."""
+    return ProcessingSession.query.filter_by(session_id=session_id).first()
+
+
+def normalize_session_clusters(proc_session):
+    """Update cluster counts and totals after manual review."""
+    total_files = 0
+    for cluster in proc_session.clusters:
+        cluster.file_count = len(cluster.files)
+        total_files += len(cluster.files)
+
+    proc_session.total_files = total_files
+    proc_session.total_clusters = len([c for c in proc_session.clusters if c.file_count > 0])
+    db.session.commit()
+
+
+def export_session_outputs(proc_session, output_dir, organize=False):
+    """Regenerate export assets from the stored session data."""
+    normalize_session_clusters(proc_session)
+
+    clusters = []
+    for cluster in sorted(proc_session.clusters, key=lambda c: c.cluster_id):
+        file_list = []
+        for file_obj in cluster.files:
+            file_entry = {
+                'path': file_obj.file_path,
+                'name': file_obj.file_name,
+                'extension': file_obj.extension,
+                'size_bytes': file_obj.file_size,
+                'ocr_text': file_obj.ocr_text,
+                'fields': file_obj.extracted_metadata or {},
+                '_cluster_metadata': {
+                    'label': cluster.name,
+                    'common_values': cluster.common_fields or {}
+                }
+            }
+            file_list.append(file_entry)
+
+        if not file_list:
+            continue
+
+        clusters.append(file_list)
+
+    exporter = Exporter(output_dir)
+    json_file = exporter.export_clusters_to_json(clusters)
+    csv_file = exporter.export_clusters_to_csv(clusters)
+    report_file = exporter.generate_report(clusters)
+
+    exports = {
+        'json': Path(json_file).name,
+        'csv': Path(csv_file).name,
+        'report': Path(report_file).name
+    }
+
+    org_results = None
+    if organize:
+        organize_dir = Path(output_dir) / 'organized_files'
+        org_results = exporter.organize_files_by_cluster(clusters, str(organize_dir))
+        exports['organized'] = 'organized_files'
+
+    return exports, org_results
+
+
+def build_review_context(proc_session):
+    """Build data for review templates."""
+    cluster_choices = []
+    for cluster in sorted(proc_session.clusters, key=lambda c: c.cluster_id):
+        cluster_choices.append({
+            'id': cluster.id,
+            'label': cluster.name,
+            'cluster_id': cluster.cluster_id,
+            'file_count': cluster.file_count
+        })
+
+    review_files = []
+    for file_obj in sorted(proc_session.files, key=lambda f: f.file_name):
+        metadata_summary = []
+        if file_obj.extracted_metadata:
+            for key, value in (file_obj.extracted_metadata or {}).items():
+                metadata_summary.append(f"{key}: {', '.join(value) if isinstance(value, list) else value}")
+        review_files.append({
+            'id': file_obj.id,
+            'name': file_obj.file_name,
+            'path': file_obj.file_path,
+            'size': file_obj.file_size,
+            'extension': file_obj.extension,
+            'cluster_id': file_obj.cluster_id,
+            'cluster_name': file_obj.cluster.name if file_obj.cluster else 'Unassigned',
+            'metadata_summary': '; '.join(metadata_summary)[:200]
+        })
+
+    return cluster_choices, review_files
+
+@app.route('/review/<session_id>', methods=['GET', 'POST'])
+def review_clusters(session_id):
+    """Display and update manual cluster review assignments."""
+    proc_session = get_processing_session(session_id)
+    if not proc_session:
+        flash('Processing session not found')
+        return redirect(url_for('index'))
+
+    if request.method == 'POST':
+        updated = False
+        for key, value in request.form.items():
+            if key.startswith('cluster_file_'):
+                file_id = int(key.replace('cluster_file_', ''))
+                new_cluster_id = int(value)
+                file_obj = File.query.get(file_id)
+                if file_obj and file_obj.session_id == proc_session.id and file_obj.cluster_id != new_cluster_id:
+                    file_obj.cluster_id = new_cluster_id
+                    updated = True
+
+        if updated:
+            db.session.commit()
+
+        reorganize = 'reorganize' in request.form
+        exports, org_results = export_session_outputs(
+            proc_session,
+            Path(__file__).parent.parent / app.config['RESULTS_FOLDER'] / session_id,
+            organize=reorganize
+        )
+
+        if 'results' in session:
+            session_results = session['results']
+            session_results['exports'].update(exports)
+            if org_results is not None:
+                session_results['exports']['organized'] = 'organized_files'
+            session['results'] = session_results
+
+        flash('Review changes saved and export assets were updated.')
+        return redirect(url_for('review_clusters', session_id=session_id))
+
+    cluster_choices, review_files = build_review_context(proc_session)
+    return render_template('review.html', clusters=cluster_choices, files=review_files, session=proc_session, session_id=session_id)
 
 @app.route('/graph')
 def graph():

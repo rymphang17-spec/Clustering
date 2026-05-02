@@ -98,14 +98,11 @@ class SimilarityScorer:
             Combined similarity score 0-1
         """
         # Extract components
-        text1 = file1.get('text', '').lower()
-        text2 = file2.get('text', '').lower()
+        keywords1 = set(file1.get('keywords', []))
+        keywords2 = set(file2.get('keywords', []))
         
-        keywords1 = file1.get('keywords', set())
-        keywords2 = file2.get('keywords', set())
-        
-        filename1 = file1.get('filename', '')
-        filename2 = file2.get('filename', '')
+        filename1 = file1.get('filename', file1.get('name', ''))
+        filename2 = file2.get('filename', file2.get('name', ''))
         
         fields1 = file1.get('fields', {})
         fields2 = file2.get('fields', {})
@@ -174,29 +171,33 @@ class ClusterGenerator:
         if len(files) == 1:
             return [[files[0]]]
         
-        # Use simple greedy clustering
-        clusters = []
-        used = set()
-        
-        for i, file in enumerate(files):
-            if i in used:
-                continue
-            
-            cluster = [file]
-            used.add(i)
-            
-            # Find similar files for this cluster
+        # Build similarity graph based on pairwise thresholds
+        adjacency = {i: set() for i in range(len(files))}
+        for i in range(len(files)):
             for j in range(i + 1, len(files)):
-                if j in used:
-                    continue
-                
-                similarity = self.scorer.score_file_pair(file, files[j])
-                
+                similarity = self.scorer.score_file_pair(files[i], files[j])
                 if similarity >= self.threshold:
-                    cluster.append(files[j])
-                    used.add(j)
-            
-            clusters.append(cluster)
+                    adjacency[i].add(j)
+                    adjacency[j].add(i)
+        
+        # Find connected components in the similarity graph
+        clusters = []
+        visited = set()
+        for i in range(len(files)):
+            if i in visited:
+                continue
+            stack = [i]
+            component = []
+            while stack:
+                node = stack.pop()
+                if node in visited:
+                    continue
+                visited.add(node)
+                component.append(files[node])
+                for neighbor in adjacency[node]:
+                    if neighbor not in visited:
+                        stack.append(neighbor)
+            clusters.append(component)
         
         return clusters
     
