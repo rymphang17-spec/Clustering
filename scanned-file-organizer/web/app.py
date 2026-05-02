@@ -94,12 +94,20 @@ def store_processing_results(session_id, uploaded_files, results, threshold):
                 first_file = files[0]
                 cluster_name = f"Cluster {cluster_id}"
 
+                # Try to get better cluster name from metadata
+                if 'label' in first_file and first_file['label'] != f"Cluster ({len(files)} files)":
+                    cluster_name = first_file['label']
+                elif 'common_keywords' in first_file and first_file['common_keywords']:
+                    # Use top common keywords as cluster name
+                    top_keywords = first_file['common_keywords'][:3]  # Top 3 keywords
+                    cluster_name = " ".join(top_keywords)
+
                 cluster = Cluster(
                     cluster_id=cluster_id,
                     session_id=proc_session.id,
                     name=cluster_name,
                     file_count=len(files),
-                    common_fields={}  # Could be enhanced to extract common fields
+                    common_fields=first_file.get('common_values', {})  # Store common fields
                 )
                 db.session.add(cluster)
                 db.session.flush()

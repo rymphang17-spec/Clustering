@@ -105,13 +105,13 @@
 
         <div class="controls">
             <div class="row">
-                <div class="col-md-4">
+                <div class="col-md-3">
                     <label for="thresholdRange" class="form-label">
                         <i class="fas fa-sliders-h"></i> Similarity Threshold: <span id="thresholdValue">0.5</span>
                     </label>
                     <input type="range" class="form-range threshold-slider" id="thresholdRange" min="0.1" max="0.9" step="0.1" value="0.5">
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-3">
                     <label class="form-label">
                         <i class="fas fa-eye"></i> View Mode
                     </label>
@@ -128,7 +128,24 @@
                         </label>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-3">
+                    <label class="form-label">
+                        <i class="fas fa-sitemap"></i> Visualization
+                    </label>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="vizMode" id="graphView" value="graph" checked>
+                        <label class="form-check-label" for="graphView">
+                            Graph
+                        </label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="vizMode" id="treeView" value="tree">
+                        <label class="form-check-label" for="treeView">
+                            Tree
+                        </label>
+                    </div>
+                </div>
+                <div class="col-md-3">
                     <button id="refreshBtn" class="btn btn-primary">
                         <i class="fas fa-sync-alt"></i> Refresh Data
                     </button>
@@ -142,14 +159,14 @@
         <div class="row">
             <div class="col-12">
                 <div class="graph-container" id="graphContainer">
-                    <div class="legend">
+                    <div class="legend" id="graphLegend">
                         <div class="legend-item">
                             <div class="legend-color" style="background-color: #007bff;"></div>
-                            <span>Clusters</span>
+                            <span>Matching Words (Root)</span>
                         </div>
                         <div class="legend-item">
                             <div class="legend-color" style="background-color: #28a745;"></div>
-                            <span>Files</span>
+                            <span>Files (Leaves)</span>
                         </div>
                         <div class="legend-item">
                             <div style="width: 15px; height: 2px; background-color: #999; margin-right: 8px;"></div>
@@ -194,6 +211,7 @@
         let graphData = { clusters: [], sessions: [] };
         let currentThreshold = 0.5;
         let showFiles = false;
+        let vizMode = 'graph'; // 'graph' or 'tree'
 
         // Initialize the graph
         const svg = d3.select("#graphContainer")
@@ -222,7 +240,7 @@
             try {
                 const response = await fetch('/api/clusters');
                 graphData = await response.json();
-                renderGraph();
+                renderVisualization();
                 updateInfo();
             } catch (error) {
                 console.error('Error loading data:', error);
@@ -230,10 +248,20 @@
             }
         }
 
-        function renderGraph() {
+        function renderVisualization() {
             // Clear previous content
             g.selectAll("*").remove();
 
+            if (vizMode === 'tree') {
+                renderTree();
+            } else {
+                renderGraph();
+            }
+
+            updateLegend();
+        }
+
+        function renderGraph() {
             // Filter clusters by threshold
             const filteredClusters = graphData.clusters.filter(cluster =>
                 Math.abs(cluster.threshold - currentThreshold) < 0.05
@@ -247,7 +275,7 @@
             filteredClusters.forEach(cluster => {
                 nodes.push({
                     id: cluster.id,
-                    name: cluster.name,
+                    name: cluster.name, // This now contains matching words
                     type: 'cluster',
                     size: Math.sqrt(cluster.file_count) * 10,
                     cluster: cluster
@@ -347,39 +375,121 @@
             }
         }
 
-        function updateInfo() {
+        function renderTree() {
+            // Filter clusters by threshold
             const filteredClusters = graphData.clusters.filter(cluster =>
                 Math.abs(cluster.threshold - currentThreshold) < 0.05
             );
 
-            const totalFiles = filteredClusters.reduce((sum, cluster) => sum + cluster.file_count, 0);
+            // Prepare tree data: root nodes are matching words, leaves are files
+            const treeData = { name: "Root", children: [] };
 
-            document.getElementById('viewInfo').innerHTML = `
-                Threshold: ${currentThreshold}<br>
-                Clusters: ${filteredClusters.length}<br>
-                Files: ${totalFiles}<br>
-                View: ${showFiles ? 'Clusters + Files' : 'Clusters Only'}
-            `;
+            filteredClusters.forEach(cluster => {
+                // Create a root node for the matching words (cluster name)
+                const rootNode = {
+                    name: cluster.name, // Matching words
+                    type: 'root',
+                    children: []
+                };
 
-            document.getElementById('statsInfo').innerHTML = `
-                Total Sessions: ${graphData.sessions.length}<br>
-                Available Thresholds: ${[...new Set(graphData.sessions.map(s => s.threshold))].sort().join(', ')}<br>
-                Database Records: ${graphData.clusters.length} clusters
-            `;
+                // Add file leaves
+                cluster.files.forEach(file => {
+                    rootNode.children.push({
+                        name: file.name.length > 20 ? file.name.substring(0, 20) + '...' : file.name,
+                        type: 'file',
+                        fullName: file.name
+                    });
+                });
+
+                treeData.children.push(rootNode);
+            });
+
+            // Create tree layout
+            const treeLayout = d3.tree()
+                .size([height - 100, width - 200])
+                .nodeSize([20, 150]);
+
+            const root = d3.hierarchy(treeData);
+            treeLayout(root);
+
+            // Create links
+            const link = g.append("g")
+                .selectAll("path")
+                .data(root.links())
+                .enter().append("path")
+                .attr("class", "link")
+                .attr("d", d3.linkHorizontal()
+                    .x(d => d.y + 100)
+                    .y(d => d.x + 50)
+                )
+                .attr("fill", "none")
+                .attr("stroke", "#999")
+                .attr("stroke-width", 2);
+
+            // Create nodes
+            const node = g.append("g")
+                .selectAll("g")
+                .data(root.descendants())
+                .enter().append("g")
+                .attr("transform", d => `translate(${d.y + 100},${d.x + 50})`);
+
+            // Add circles to nodes
+            node.append("circle")
+                .attr("r", d => d.data.type === 'root' ? 8 : 5)
+                .attr("fill", d => d.data.type === 'root' ? "#007bff" : "#28a745")
+                .attr("stroke", "#fff")
+                .attr("stroke-width", 2);
+
+            // Add labels
+            node.append("text")
+                .attr("dy", d => d.data.type === 'root' ? -12 : 4)
+                .attr("x", d => d.children ? -10 : 10)
+                .style("text-anchor", d => d.children ? "end" : "start")
+                .attr("class", "node-label")
+                .text(d => d.data.name);
+        }
+
+        function updateLegend() {
+            const legend = d3.select("#graphLegend");
+            legend.selectAll("*").remove();
+
+            if (vizMode === 'tree') {
+                legend.append("div").attr("class", "legend-item")
+                    .html('<div class="legend-color" style="background-color: #007bff;"></div><span>Matching Words (Root)</span>');
+                legend.append("div").attr("class", "legend-item")
+                    .html('<div class="legend-color" style="background-color: #28a745;"></div><span>Files (Leaves)</span>');
+                legend.append("div").attr("class", "legend-item")
+                    .html('<div style="width: 15px; height: 2px; background-color: #999; margin-right: 8px;"></div><span>Hierarchy</span>');
+            } else {
+                legend.append("div").attr("class", "legend-item")
+                    .html('<div class="legend-color" style="background-color: #007bff;"></div><span>Matching Words</span>');
+                legend.append("div").attr("class", "legend-item")
+                    .html('<div class="legend-color" style="background-color: #28a745;"></div><span>Files</span>');
+                legend.append("div").attr("class", "legend-item")
+                    .html('<div style="width: 15px; height: 2px; background-color: #999; margin-right: 8px;"></div><span>Relationships</span>');
+            }
         }
 
         // Event listeners
         document.getElementById('thresholdRange').addEventListener('input', function(e) {
             currentThreshold = parseFloat(e.target.value);
             document.getElementById('thresholdValue').textContent = currentThreshold;
-            renderGraph();
+            renderVisualization();
             updateInfo();
         });
 
         document.querySelectorAll('input[name="viewMode"]').forEach(radio => {
             radio.addEventListener('change', function(e) {
                 showFiles = e.target.value === 'files';
-                renderGraph();
+                renderVisualization();
+                updateInfo();
+            });
+        });
+
+        document.querySelectorAll('input[name="vizMode"]').forEach(radio => {
+            radio.addEventListener('change', function(e) {
+                vizMode = e.target.value;
+                renderVisualization();
                 updateInfo();
             });
         });
@@ -387,10 +497,15 @@
         document.getElementById('refreshBtn').addEventListener('click', loadData);
 
         document.getElementById('resetBtn').addEventListener('click', function() {
-            svg.transition().duration(750).call(
-                zoom.transform,
-                d3.zoomIdentity
-            );
+            if (vizMode === 'graph') {
+                svg.transition().duration(750).call(
+                    zoom.transform,
+                    d3.zoomIdentity
+                );
+            } else {
+                // For tree view, just re-render
+                renderVisualization();
+            }
         });
 
         // Load initial data
