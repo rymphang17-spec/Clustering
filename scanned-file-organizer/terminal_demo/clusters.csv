@@ -1,0 +1,6 @@
+cluster_id,file_path,file_name,file_size,extension
+0,sample_data/contract_001.png,contract_001.png,16238,png
+0,sample_data/contract_002.png,contract_002.png,16238,png
+1,sample_data/invoice_001.png,invoice_001.png,16603,png
+1,sample_data/invoice_002.png,invoice_002.png,16820,png
+2,sample_data/receipt_001.png,receipt_001.png,13024,png

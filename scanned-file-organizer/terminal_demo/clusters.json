@@ -1,0 +1,111 @@
+{
+  "generated": "2026-05-02T11:00:50.627203",
+  "cluster_count": 3,
+  "clusters": [
+    {
+      "id": 0,
+      "size": 2,
+      "files": [
+        {
+          "path": "sample_data/contract_001.png",
+          "name": "contract_001.png",
+          "extension": "png"
+        },
+        {
+          "path": "sample_data/contract_002.png",
+          "name": "contract_002.png",
+          "extension": "png"
+        }
+      ],
+      "metadata": {
+        "label": "Invoice erence - Date 01/10/2024",
+        "size": 2,
+        "common_keywords": [
+          "Amount",
+          "agreement",
+          "Date",
+          "Ltd\nReference",
+          "contract",
+          "amount",
+          "Parties",
+          "reference",
+          "Corp",
+          "date"
+        ],
+        "common_values": {
+          "dates": "01/10/2024",
+          "invoice_numbers": "erence"
+        }
+      }
+    },
+    {
+      "id": 1,
+      "size": 2,
+      "files": [
+        {
+          "path": "sample_data/invoice_001.png",
+          "name": "invoice_001.png",
+          "extension": "png"
+        },
+        {
+          "path": "sample_data/invoice_002.png",
+          "name": "invoice_002.png",
+          "extension": "png"
+        }
+      ],
+      "metadata": {
+        "label": "Invoice 12345 - Customer omer - Date 01/15/2024",
+        "size": 2,
+        "common_keywords": [
+          "invoice",
+          "Date",
+          "purchase",
+          "customer",
+          "amount",
+          "Ltd\nAmount",
+          "order",
+          "Purchase Order",
+          "Corp\nAmount",
+          "Customer"
+        ],
+        "common_values": {
+          "dates": "01/15/2024",
+          "invoice_numbers": "12345",
+          "customer_id": "omer"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "size": 1,
+      "files": [
+        {
+          "path": "sample_data/receipt_001.png",
+          "name": "receipt_001.png",
+          "extension": "png"
+        }
+      ],
+      "metadata": {
+        "label": "Invoice Date - Customer John - Date 01/15/2024",
+        "size": 1,
+        "common_keywords": [
+          "reference",
+          "Reference",
+          "Amount",
+          "John Doe",
+          "Date",
+          "receipt",
+          "customer",
+          "amount",
+          "date",
+          "Customer"
+        ],
+        "common_values": {
+          "dates": "01/15/2024",
+          "invoice_numbers": "Date",
+          "customer_id": "John"
+        }
+      }
+    }
+  ]
+}

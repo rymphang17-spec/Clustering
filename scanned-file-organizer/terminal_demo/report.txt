@@ -1,0 +1,42 @@
+============================================================
+SCANNED FILE ORGANIZER - CLUSTERING REPORT
+Generated: 2026-05-02 11:00:50
+============================================================
+
+Total Clusters: 3
+Total Files: 5
+
+
+Cluster 0: Invoice erence - Date 01/10/2024
+----------------------------------------
+Files: 2
+Common Fields:
+  - dates: 01/10/2024
+  - invoice_numbers: erence
+
+Files in cluster:
+  • contract_001.png
+  • contract_002.png
+
+Cluster 1: Invoice 12345 - Customer omer - Date 01/15/2024
+----------------------------------------
+Files: 2
+Common Fields:
+  - dates: 01/15/2024
+  - invoice_numbers: 12345
+  - customer_id: omer
+
+Files in cluster:
+  • invoice_001.png
+  • invoice_002.png
+
+Cluster 2: Invoice Date - Customer John - Date 01/15/2024
+----------------------------------------
+Files: 1
+Common Fields:
+  - dates: 01/15/2024
+  - invoice_numbers: Date
+  - customer_id: John
+
+Files in cluster:
+  • receipt_001.png

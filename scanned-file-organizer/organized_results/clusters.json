@@ -1,0 +1,304 @@
+{
+  "generated": "2026-05-02T11:14:52.981309",
+  "cluster_count": 8,
+  "clusters": [
+    {
+      "id": 0,
+      "size": 4,
+      "files": [
+        {
+          "path": "/home/ashok/Downloads/Input/contract_001.png",
+          "name": "contract_001.png",
+          "extension": "png"
+        },
+        {
+          "path": "/home/ashok/Downloads/Input/contract_002.png",
+          "name": "contract_002.png",
+          "extension": "png"
+        },
+        {
+          "path": "/home/ashok/Downloads/Input/contract_003.png",
+          "name": "contract_003.png",
+          "extension": "png"
+        },
+        {
+          "path": "/home/ashok/Downloads/Input/contract_004.png",
+          "name": "contract_004.png",
+          "extension": "png"
+        }
+      ],
+      "metadata": {
+        "label": "Invoice erence - Date 01/10/2024",
+        "size": 4,
+        "common_keywords": [
+          "Term",
+          "Industries",
+          "Parties",
+          "Tech Solutions\nReference",
+          "Effective",
+          "date",
+          "Global Services\nReference",
+          "Value",
+          "Corp Tech Solutions\nReference",
+          "Date"
+        ],
+        "common_values": {
+          "dates": "01/10/2024",
+          "invoice_numbers": "erence",
+          "amounts": "$0"
+        }
+      }
+    },
+    {
+      "id": 1,
+      "size": 6,
+      "files": [
+        {
+          "path": "/home/ashok/Downloads/Input/invoice_001.png",
+          "name": "invoice_001.png",
+          "extension": "png"
+        },
+        {
+          "path": "/home/ashok/Downloads/Input/invoice_002.png",
+          "name": "invoice_002.png",
+          "extension": "png"
+        },
+        {
+          "path": "/home/ashok/Downloads/Input/invoice_003.png",
+          "name": "invoice_003.png",
+          "extension": "png"
+        },
+        {
+          "path": "/home/ashok/Downloads/Input/invoice_004.png",
+          "name": "invoice_004.png",
+          "extension": "png"
+        },
+        {
+          "path": "/home/ashok/Downloads/Input/invoice_005.png",
+          "name": "invoice_005.png",
+          "extension": "png"
+        },
+        {
+          "path": "/home/ashok/Downloads/Input/invoice_006.png",
+          "name": "invoice_006.png",
+          "extension": "png"
+        }
+      ],
+      "metadata": {
+        "label": "Invoice INV-2024-0 - Customer omer - Date 02/18/2024",
+        "size": 6,
+        "common_keywords": [
+          "Due Date",
+          "Industries",
+          "Corporation\nAmount",
+          "customer",
+          "date",
+          "Customer Tech Solutions Inc",
+          "invoice",
+          "Date",
+          "Industries\nAmount",
+          "amount"
+        ],
+        "common_values": {
+          "dates": "02/18/2024",
+          "invoice_numbers": "INV-2024-001",
+          "customer_id": "omer",
+          "po_number": "ration"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "size": 1,
+      "files": [
+        {
+          "path": "/home/ashok/Downloads/Input/medical_001.png",
+          "name": "medical_001.png",
+          "extension": "png"
+        }
+      ],
+      "metadata": {
+        "label": "Date 05/15/1980",
+        "size": 1,
+        "common_keywords": [
+          "Date",
+          "Dector Dr",
+          "date",
+          "Sarah Johnson\nDiagnesis Routine Checkup\n\nPrescription",
+          "Vitamin",
+          "Patient John Smith"
+        ],
+        "common_values": {
+          "dates": "05/15/1980"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "size": 1,
+      "files": [
+        {
+          "path": "/home/ashok/Downloads/Input/medical_002.png",
+          "name": "medical_002.png",
+          "extension": "png"
+        }
+      ],
+      "metadata": {
+        "label": "Date 03/22/1975",
+        "size": 1,
+        "common_keywords": [
+          "Date",
+          "Doctor",
+          "Michael Chen\nDiagnosis",
+          "date",
+          "Hypertension\nPrescription",
+          "Jane Doe",
+          "Patient",
+          "Lisinopril"
+        ],
+        "common_values": {
+          "dates": "03/22/1975"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "size": 1,
+      "files": [
+        {
+          "path": "/home/ashok/Downloads/Input/medical_003.png",
+          "name": "medical_003.png",
+          "extension": "png"
+        }
+      ],
+      "metadata": {
+        "label": "Invoice erence - Date 01/15/2024",
+        "size": 1,
+        "common_keywords": [
+          "John Smith\nDate",
+          "Follow",
+          "Test",
+          "Normal\n\nReference",
+          "date",
+          "Complete Blood Count\nResults",
+          "reference",
+          "Patient"
+        ],
+        "common_values": {
+          "dates": "01/15/2024",
+          "invoice_numbers": "erence"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "size": 1,
+      "files": [
+        {
+          "path": "/home/ashok/Downloads/Input/po_001.png",
+          "name": "po_001.png",
+          "extension": "png"
+        }
+      ],
+      "metadata": {
+        "label": "Date 01/10/2024",
+        "size": 1,
+        "common_keywords": [
+          "Date",
+          "date",
+          "Buyer",
+          "purchase",
+          "order",
+          "Corporation\nTota",
+          "Detivery"
+        ],
+        "common_values": {
+          "dates": "01/10/2024",
+          "po_number": "ration"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "size": 2,
+      "files": [
+        {
+          "path": "/home/ashok/Downloads/Input/po_002.png",
+          "name": "po_002.png",
+          "extension": "png"
+        },
+        {
+          "path": "/home/ashok/Downloads/Input/po_003.png",
+          "name": "po_003.png",
+          "extension": "png"
+        }
+      ],
+      "metadata": {
+        "label": "Date 01/11/2024",
+        "size": 2,
+        "common_keywords": [
+          "purchase",
+          "Industries\nTotal",
+          "Office Supplies Co\nBuyer",
+          "Delivery",
+          "date",
+          "Tech Equipment Inc\nBuyer",
+          "Date",
+          "Tech Solutions Inc\nTotal",
+          "order",
+          "Vendor"
+        ],
+        "common_values": {
+          "dates": "01/11/2024"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "size": 4,
+      "files": [
+        {
+          "path": "/home/ashok/Downloads/Input/receipt_001.png",
+          "name": "receipt_001.png",
+          "extension": "png"
+        },
+        {
+          "path": "/home/ashok/Downloads/Input/receipt_002.png",
+          "name": "receipt_002.png",
+          "extension": "png"
+        },
+        {
+          "path": "/home/ashok/Downloads/Input/receipt_003.png",
+          "name": "receipt_003.png",
+          "extension": "png"
+        },
+        {
+          "path": "/home/ashok/Downloads/Input/receipt_004.png",
+          "name": "receipt_004.png",
+          "extension": "png"
+        }
+      ],
+      "metadata": {
+        "label": "Invoice Date - Customer John - Date 01/15/2024",
+        "size": 4,
+        "common_keywords": [
+          "Jane Doe\nPayment Method",
+          "Check",
+          "customer",
+          "Reference",
+          "date",
+          "Date",
+          "Customer Bob Johnson\n\nPayment Method",
+          "John Smith\nPayment Method",
+          "Amount",
+          "amount"
+        ],
+        "common_values": {
+          "dates": "01/15/2024",
+          "invoice_numbers": "Date",
+          "customer_id": "John"
+        }
+      }
+    }
+  ]
+}

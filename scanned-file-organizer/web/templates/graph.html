@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cluster Graph Visualization - Scanned File Organizer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        .graph-container {
+            width: 100%;
+            height: 600px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+        }
+
+        .node {
+            stroke: #fff;
+            stroke-width: 2px;
+        }
+
+        .node.cluster-node {
+            fill: #007bff;
+        }
+
+        .node.file-node {
+            fill: #28a745;
+        }
+
+        .link {
+            stroke: #999;
+            stroke-opacity: 0.6;
+        }
+
+        .node-label {
+            font-size: 12px;
+            text-anchor: middle;
+            fill: #333;
+        }
+
+        .controls {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .threshold-slider {
+            width: 200px;
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        .legend {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .legend-color {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-success">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">
+                <i class="fas fa-project-diagram"></i> Cluster Graph Visualization
+            </a>
+            <div>
+                <a href="{{ url_for('index') }}" class="btn btn-outline-light btn-sm">
+                    <i class="fas fa-upload"></i> Upload Files
+                </a>
+                <a href="{{ url_for('results') }}" class="btn btn-outline-light btn-sm">
+                    <i class="fas fa-chart-bar"></i> View Results
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h2><i class="fas fa-project-diagram"></i> Cluster Relationship Graph</h2>
+                <p class="text-muted">Visual representation of file clusters and their relationships across different similarity thresholds.</p>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="row">
+                <div class="col-md-4">
+                    <label for="thresholdRange" class="form-label">
+                        <i class="fas fa-sliders-h"></i> Similarity Threshold: <span id="thresholdValue">0.5</span>
+                    </label>
+                    <input type="range" class="form-range threshold-slider" id="thresholdRange" min="0.1" max="0.9" step="0.1" value="0.5">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">
+                        <i class="fas fa-eye"></i> View Mode
+                    </label>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="viewMode" id="clustersOnly" value="clusters" checked>
+                        <label class="form-check-label" for="clustersOnly">
+                            Clusters Only
+                        </label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="viewMode" id="withFiles" value="files">
+                        <label class="form-check-label" for="withFiles">
+                            Show Files
+                        </label>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <button id="refreshBtn" class="btn btn-primary">
+                        <i class="fas fa-sync-alt"></i> Refresh Data
+                    </button>
+                    <button id="resetBtn" class="btn btn-secondary ms-2">
+                        <i class="fas fa-undo"></i> Reset View
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="graph-container" id="graphContainer">
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background-color: #007bff;"></div>
+                            <span>Clusters</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background-color: #28a745;"></div>
+                            <span>Files</span>
+                        </div>
+                        <div class="legend-item">
+                            <div style="width: 15px; height: 2px; background-color: #999; margin-right: 8px;"></div>
+                            <span>Relationships</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-info-circle"></i> Graph Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <h6>Current View</h6>
+                                <p id="viewInfo">Loading...</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h6>Statistics</h6>
+                                <p id="statsInfo">Loading...</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h6>Threshold Analysis</h6>
+                                <p id="thresholdInfo">
+                                    <strong>Lower threshold (0.1-0.3):</strong> More clusters, finer grouping<br>
+                                    <strong>Higher threshold (0.7-0.9):</strong> Fewer clusters, coarser grouping
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let graphData = { clusters: [], sessions: [] };
+        let currentThreshold = 0.5;
+        let showFiles = false;
+
+        // Initialize the graph
+        const svg = d3.select("#graphContainer")
+            .append("svg")
+            .attr("width", "100%")
+            .attr("height", "100%");
+
+        const width = document.getElementById('graphContainer').clientWidth;
+        const height = document.getElementById('graphContainer').clientHeight;
+
+        svg.attr("viewBox", [0, 0, width, height]);
+
+        const g = svg.append("g");
+
+        // Add zoom behavior
+        const zoom = d3.zoom()
+            .scaleExtent([0.1, 4])
+            .on("zoom", function(event) {
+                g.attr("transform", event.transform);
+            });
+
+        svg.call(zoom);
+
+        // Load data and render graph
+        async function loadData() {
+            try {
+                const response = await fetch('/api/clusters');
+                graphData = await response.json();
+                renderGraph();
+                updateInfo();
+            } catch (error) {
+                console.error('Error loading data:', error);
+                document.getElementById('viewInfo').textContent = 'Error loading data';
+            }
+        }
+
+        function renderGraph() {
+            // Clear previous content
+            g.selectAll("*").remove();
+
+            // Filter clusters by threshold
+            const filteredClusters = graphData.clusters.filter(cluster =>
+                Math.abs(cluster.threshold - currentThreshold) < 0.05
+            );
+
+            // Prepare nodes and links
+            const nodes = [];
+            const links = [];
+
+            // Add cluster nodes
+            filteredClusters.forEach(cluster => {
+                nodes.push({
+                    id: cluster.id,
+                    name: cluster.name,
+                    type: 'cluster',
+                    size: Math.sqrt(cluster.file_count) * 10,
+                    cluster: cluster
+                });
+
+                if (showFiles) {
+                    // Add file nodes
+                    cluster.files.forEach(file => {
+                        const fileId = `${cluster.id}_file_${file.name}`;
+                        nodes.push({
+                            id: fileId,
+                            name: file.name,
+                            type: 'file',
+                            size: 5,
+                            cluster: cluster
+                        });
+
+                        // Link file to cluster
+                        links.push({
+                            source: cluster.id,
+                            target: fileId,
+                            type: 'file-cluster'
+                        });
+                    });
+                }
+            });
+
+            // Create force simulation
+            const simulation = d3.forceSimulation(nodes)
+                .force("link", d3.forceLink(links).id(d => d.id).distance(50))
+                .force("charge", d3.forceManyBody().strength(-300))
+                .force("center", d3.forceCenter(width / 2, height / 2))
+                .force("collision", d3.forceCollide().radius(d => d.size + 5));
+
+            // Create links
+            const link = g.append("g")
+                .selectAll("line")
+                .data(links)
+                .enter().append("line")
+                .attr("class", "link")
+                .attr("stroke-width", 2);
+
+            // Create nodes
+            const node = g.append("g")
+                .selectAll("circle")
+                .data(nodes)
+                .enter().append("circle")
+                .attr("class", d => `node ${d.type}-node`)
+                .attr("r", d => d.size)
+                .call(d3.drag()
+                    .on("start", dragstarted)
+                    .on("drag", dragged)
+                    .on("end", dragended));
+
+            // Add labels
+            const labels = g.append("g")
+                .selectAll("text")
+                .data(nodes)
+                .enter().append("text")
+                .attr("class", "node-label")
+                .attr("dy", d => d.type === 'cluster' ? -d.size - 5 : d.size + 15)
+                .text(d => d.type === 'cluster' ? d.name : (d.name.length > 15 ? d.name.substring(0, 15) + '...' : d.name));
+
+            // Update positions on simulation tick
+            simulation.on("tick", () => {
+                link
+                    .attr("x1", d => d.source.x)
+                    .attr("y1", d => d.source.y)
+                    .attr("x2", d => d.target.x)
+                    .attr("y2", d => d.target.y);
+
+                node
+                    .attr("cx", d => d.x)
+                    .attr("cy", d => d.y);
+
+                labels
+                    .attr("x", d => d.x)
+                    .attr("y", d => d.y);
+            });
+
+            // Drag functions
+            function dragstarted(event, d) {
+                if (!event.active) simulation.alphaTarget(0.3).restart();
+                d.fx = d.x;
+                d.fy = d.y;
+            }
+
+            function dragged(event, d) {
+                d.fx = event.x;
+                d.fy = event.y;
+            }
+
+            function dragended(event, d) {
+                if (!event.active) simulation.alphaTarget(0);
+                d.fx = null;
+                d.fy = null;
+            }
+        }
+
+        function updateInfo() {
+            const filteredClusters = graphData.clusters.filter(cluster =>
+                Math.abs(cluster.threshold - currentThreshold) < 0.05
+            );
+
+            const totalFiles = filteredClusters.reduce((sum, cluster) => sum + cluster.file_count, 0);
+
+            document.getElementById('viewInfo').innerHTML = `
+                Threshold: ${currentThreshold}<br>
+                Clusters: ${filteredClusters.length}<br>
+                Files: ${totalFiles}<br>
+                View: ${showFiles ? 'Clusters + Files' : 'Clusters Only'}
+            `;
+
+            document.getElementById('statsInfo').innerHTML = `
+                Total Sessions: ${graphData.sessions.length}<br>
+                Available Thresholds: ${[...new Set(graphData.sessions.map(s => s.threshold))].sort().join(', ')}<br>
+                Database Records: ${graphData.clusters.length} clusters
+            `;
+        }
+
+        // Event listeners
+        document.getElementById('thresholdRange').addEventListener('input', function(e) {
+            currentThreshold = parseFloat(e.target.value);
+            document.getElementById('thresholdValue').textContent = currentThreshold;
+            renderGraph();
+            updateInfo();
+        });
+
+        document.querySelectorAll('input[name="viewMode"]').forEach(radio => {
+            radio.addEventListener('change', function(e) {
+                showFiles = e.target.value === 'files';
+                renderGraph();
+                updateInfo();
+            });
+        });
+
+        document.getElementById('refreshBtn').addEventListener('click', loadData);
+
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            svg.transition().duration(750).call(
+                zoom.transform,
+                d3.zoomIdentity
+            );
+        });
+
+        // Load initial data
+        loadData();
+    </script>
+</body>
+</html>

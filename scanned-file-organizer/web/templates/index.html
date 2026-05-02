@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scanned File Organizer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-file-alt"></i> Scanned File Organizer
+            </a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="{{ url_for('graph') }}">
+                    <i class="fas fa-project-diagram"></i> View Graph
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0"><i class="fas fa-upload"></i> Upload Scanned Files</h4>
+                    </div>
+                    <div class="card-body">
+                        <form action="{{ url_for('upload_files') }}" method="post" enctype="multipart/form-data">
+                            <div class="mb-3">
+                                <label for="files" class="form-label">
+                                    <i class="fas fa-file-upload"></i> Select Files
+                                </label>
+                                <input type="file" class="form-control" id="files" name="files" multiple
+                                       accept=".pdf,.png,.jpg,.jpeg,.tiff,.tif" required>
+                                <div class="form-text">
+                                    Supported formats: PDF, PNG, JPG, JPEG, TIFF, TIF
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="threshold" class="form-label">
+                                            <i class="fas fa-sliders-h"></i> Similarity Threshold
+                                        </label>
+                                        <input type="range" class="form-range" id="threshold" name="threshold"
+                                               min="0.1" max="0.9" step="0.1" value="0.5">
+                                        <div class="form-text">
+                                            Current: <span id="threshold-value">0.5</span>
+                                            <small class="text-muted">(Lower = more groups, Higher = fewer groups)</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="organize" name="organize" checked>
+                                            <label class="form-check-label" for="organize">
+                                                <i class="fas fa-folder"></i> Organize Files into Folders
+                                            </label>
+                                            <div class="form-text">
+                                                <small>Copy files into cluster folders</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-play"></i> Process Files
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <h5><i class="fas fa-info-circle"></i> How It Works</h5>
+                        <ol>
+                            <li>Upload scanned documents (PDF, images)</li>
+                            <li>OCR extracts text from images</li>
+                            <li>AI analyzes content and metadata</li>
+                            <li>Groups related documents automatically</li>
+                            <li>Download organized results</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="container mt-3">
+                {% for message in messages %}
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Update threshold value display
+        const threshold = document.getElementById('threshold');
+        const thresholdValue = document.getElementById('threshold-value');
+
+        threshold.addEventListener('input', function() {
+            thresholdValue.textContent = this.value;
+        });
+    </script>
+</body>
+</html>

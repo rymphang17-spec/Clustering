@@ -1,0 +1,560 @@
+{
+  "generated": "2026-05-02T11:08:31.385997",
+  "cluster_count": 18,
+  "clusters": [
+    {
+      "id": 0,
+      "size": 2,
+      "files": [
+        {
+          "path": "test_samples/contract_001.png",
+          "name": "contract_001.png",
+          "extension": "png"
+        },
+        {
+          "path": "test_samples/contract_002.png",
+          "name": "contract_002.png",
+          "extension": "png"
+        }
+      ],
+      "metadata": {
+        "label": "Invoice erence - Date 01/10/2024",
+        "size": 2,
+        "common_keywords": [
+          "Tech Solutions\nReference",
+          "Value",
+          "contract",
+          "Effective",
+          "Parties",
+          "Corp",
+          "reference",
+          "Corp Tech Solutions\nReference",
+          "Term",
+          "date"
+        ],
+        "common_values": {
+          "dates": "01/10/2024",
+          "invoice_numbers": "erence",
+          "amounts": "$0"
+        }
+      }
+    },
+    {
+      "id": 1,
+      "size": 1,
+      "files": [
+        {
+          "path": "test_samples/contract_003.png",
+          "name": "contract_003.png",
+          "extension": "png"
+        }
+      ],
+      "metadata": {
+        "label": "Invoice erence - Date 01/12/2024",
+        "size": 1,
+        "common_keywords": [
+          "Value",
+          "Global Services\nReference",
+          "reference",
+          "Date",
+          "Effective",
+          "agreement",
+          "Parties",
+          "Term",
+          "date",
+          "Industries"
+        ],
+        "common_values": {
+          "dates": "01/12/2024",
+          "invoice_numbers": "erence"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "size": 1,
+      "files": [
+        {
+          "path": "test_samples/contract_004.png",
+          "name": "contract_004.png",
+          "extension": "png"
+        }
+      ],
+      "metadata": {
+        "label": "Invoice erence - Date 01/14/2024",
+        "size": 1,
+        "common_keywords": [
+          "Value",
+          "reference",
+          "contract",
+          "Effective",
+          "Corp\nReference",
+          "Parties",
+          "Term",
+          "Tech Solutions",
+          "date",
+          "Date"
+        ],
+        "common_values": {
+          "dates": "01/14/2024",
+          "invoice_numbers": "erence"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "size": 2,
+      "files": [
+        {
+          "path": "test_samples/invoice_001.png",
+          "name": "invoice_001.png",
+          "extension": "png"
+        },
+        {
+          "path": "test_samples/invoice_005.png",
+          "name": "invoice_005.png",
+          "extension": "png"
+        }
+      ],
+      "metadata": {
+        "label": "Invoice INV-2024-0 - Customer omer - Date 01/15/2024",
+        "size": 2,
+        "common_keywords": [
+          "amount",
+          "invoice",
+          "Due Date",
+          "customer",
+          "Corporation\nAmount",
+          "Customer",
+          "date",
+          "Date"
+        ],
+        "common_values": {
+          "dates": "01/15/2024",
+          "invoice_numbers": "INV-2024-001",
+          "customer_id": "omer",
+          "po_number": "ration"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "size": 1,
+      "files": [
+        {
+          "path": "test_samples/invoice_002.png",
+          "name": "invoice_002.png",
+          "extension": "png"
+        }
+      ],
+      "metadata": {
+        "label": "Invoice INV-2024-0 - Customer omer - Date 01/16/2024",
+        "size": 1,
+        "common_keywords": [
+          "amount",
+          "invoice",
+          "Due Date",
+          "customer",
+          "Customer",
+          "date",
+          "Date",
+          "Industries\nAmount"
+        ],
+        "common_values": {
+          "dates": "01/16/2024",
+          "invoice_numbers": "INV-2024-002",
+          "customer_id": "omer"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "size": 1,
+      "files": [
+        {
+          "path": "test_samples/invoice_003.png",
+          "name": "invoice_003.png",
+          "extension": "png"
+        }
+      ],
+      "metadata": {
+        "label": "Customer Tech - Date 01/17/2024",
+        "size": 1,
+        "common_keywords": [
+          "amount",
+          "Amount",
+          "invoice",
+          "Due Date",
+          "customer",
+          "Date",
+          "date",
+          "Customer Tech Solutions Inc"
+        ],
+        "common_values": {
+          "dates": "01/17/2024",
+          "customer_id": "Tech"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "size": 1,
+      "files": [
+        {
+          "path": "test_samples/invoice_004.png",
+          "name": "invoice_004.png",
+          "extension": "png"
+        }
+      ],
+      "metadata": {
+        "label": "Invoice INV-2024-0 - Customer Global - Date 01/18/2024",
+        "size": 1,
+        "common_keywords": [
+          "amount",
+          "Global Services\nAmount",
+          "invoice",
+          "Due Date",
+          "customer",
+          "Customer",
+          "date",
+          "Date"
+        ],
+        "common_values": {
+          "dates": "01/18/2024",
+          "invoice_numbers": "INV-2024-004",
+          "customer_id": "Global"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "size": 1,
+      "files": [
+        {
+          "path": "test_samples/invoice_006.png",
+          "name": "invoice_006.png",
+          "extension": "png"
+        }
+      ],
+      "metadata": {
+        "label": "Invoice INV-2024-0 - Customer omer - Date 01/20/2024",
+        "size": 1,
+        "common_keywords": [
+          "amount",
+          "Amount",
+          "invoice",
+          "Due Date",
+          "customer",
+          "Customer",
+          "date",
+          "Date",
+          "Industries"
+        ],
+        "common_values": {
+          "dates": "01/20/2024",
+          "invoice_numbers": "INV-2024-008",
+          "customer_id": "omer"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "size": 1,
+      "files": [
+        {
+          "path": "test_samples/medical_001.png",
+          "name": "medical_001.png",
+          "extension": "png"
+        }
+      ],
+      "metadata": {
+        "label": "Date 05/15/1980",
+        "size": 1,
+        "common_keywords": [
+          "Date",
+          "Sarah Johnson\nDiagnesis Routine Checkup\n\nPrescription",
+          "Patient John Smith",
+          "date",
+          "Dector Dr",
+          "Vitamin"
+        ],
+        "common_values": {
+          "dates": "05/15/1980"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "size": 1,
+      "files": [
+        {
+          "path": "test_samples/medical_002.png",
+          "name": "medical_002.png",
+          "extension": "png"
+        }
+      ],
+      "metadata": {
+        "label": "Date 03/22/1975",
+        "size": 1,
+        "common_keywords": [
+          "Doctor",
+          "Patient",
+          "Lisinopril",
+          "Hypertension\nPrescription",
+          "Michael Chen\nDiagnosis",
+          "date",
+          "Date",
+          "Jane Doe"
+        ],
+        "common_values": {
+          "dates": "03/22/1975"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "size": 1,
+      "files": [
+        {
+          "path": "test_samples/medical_003.png",
+          "name": "medical_003.png",
+          "extension": "png"
+        }
+      ],
+      "metadata": {
+        "label": "Invoice erence - Date 01/15/2024",
+        "size": 1,
+        "common_keywords": [
+          "Complete Blood Count\nResults",
+          "Patient",
+          "Test",
+          "reference",
+          "Normal\n\nReference",
+          "John Smith\nDate",
+          "Follow",
+          "date"
+        ],
+        "common_values": {
+          "dates": "01/15/2024",
+          "invoice_numbers": "erence"
+        }
+      }
+    },
+    {
+      "id": 11,
+      "size": 1,
+      "files": [
+        {
+          "path": "test_samples/po_001.png",
+          "name": "po_001.png",
+          "extension": "png"
+        }
+      ],
+      "metadata": {
+        "label": "Date 01/10/2024",
+        "size": 1,
+        "common_keywords": [
+          "order",
+          "Detivery",
+          "purchase",
+          "Buyer",
+          "Corporation\nTota",
+          "date",
+          "Date"
+        ],
+        "common_values": {
+          "dates": "01/10/2024",
+          "po_number": "ration"
+        }
+      }
+    },
+    {
+      "id": 12,
+      "size": 1,
+      "files": [
+        {
+          "path": "test_samples/po_002.png",
+          "name": "po_002.png",
+          "extension": "png"
+        }
+      ],
+      "metadata": {
+        "label": "Date 01/11/2024",
+        "size": 1,
+        "common_keywords": [
+          "Industries\nTotal",
+          "purchase",
+          "Tech Equipment Inc\nBuyer",
+          "total",
+          "vendor",
+          "Vendor",
+          "Delivery",
+          "order",
+          "date",
+          "Date"
+        ],
+        "common_values": {
+          "dates": "01/11/2024"
+        }
+      }
+    },
+    {
+      "id": 13,
+      "size": 1,
+      "files": [
+        {
+          "path": "test_samples/po_003.png",
+          "name": "po_003.png",
+          "extension": "png"
+        }
+      ],
+      "metadata": {
+        "label": "Date 01/12/2024",
+        "size": 1,
+        "common_keywords": [
+          "total",
+          "purchase",
+          "vendor",
+          "Vendor",
+          "Tech Solutions Inc\nTotal",
+          "Delivery",
+          "order",
+          "Office Supplies Co\nBuyer",
+          "date",
+          "Date"
+        ],
+        "common_values": {
+          "dates": "01/12/2024"
+        }
+      }
+    },
+    {
+      "id": 14,
+      "size": 1,
+      "files": [
+        {
+          "path": "test_samples/receipt_001.png",
+          "name": "receipt_001.png",
+          "extension": "png"
+        }
+      ],
+      "metadata": {
+        "label": "Invoice Date - Customer John - Date 01/15/2024",
+        "size": 1,
+        "common_keywords": [
+          "John Smith\nPayment Method",
+          "Reference",
+          "amount",
+          "Amount",
+          "reference",
+          "receipt",
+          "customer",
+          "Credit Card",
+          "payment",
+          "Customer"
+        ],
+        "common_values": {
+          "dates": "01/15/2024",
+          "invoice_numbers": "Date",
+          "customer_id": "John"
+        }
+      }
+    },
+    {
+      "id": 15,
+      "size": 1,
+      "files": [
+        {
+          "path": "test_samples/receipt_002.png",
+          "name": "receipt_002.png",
+          "extension": "png"
+        }
+      ],
+      "metadata": {
+        "label": "Invoice Date - Customer Jane - Date 01/16/2024",
+        "size": 1,
+        "common_keywords": [
+          "Jane Doe\nPayment Method",
+          "Reference",
+          "amount",
+          "Amount",
+          "reference",
+          "receipt",
+          "customer",
+          "payment",
+          "Cash",
+          "Customer"
+        ],
+        "common_values": {
+          "dates": "01/16/2024",
+          "invoice_numbers": "Date",
+          "customer_id": "Jane"
+        }
+      }
+    },
+    {
+      "id": 16,
+      "size": 1,
+      "files": [
+        {
+          "path": "test_samples/receipt_003.png",
+          "name": "receipt_003.png",
+          "extension": "png"
+        }
+      ],
+      "metadata": {
+        "label": "Invoice Date - Customer omer - Date 01/17/2024",
+        "size": 1,
+        "common_keywords": [
+          "Reference",
+          "amount",
+          "Amount",
+          "Customer Bob Johnson\n\nPayment Method",
+          "reference",
+          "receipt",
+          "Debit Card",
+          "customer",
+          "payment",
+          "date"
+        ],
+        "common_values": {
+          "dates": "01/17/2024",
+          "invoice_numbers": "Date",
+          "customer_id": "omer"
+        }
+      }
+    },
+    {
+      "id": 17,
+      "size": 1,
+      "files": [
+        {
+          "path": "test_samples/receipt_004.png",
+          "name": "receipt_004.png",
+          "extension": "png"
+        }
+      ],
+      "metadata": {
+        "label": "Invoice Date - Customer Alice - Date 01/18/2024",
+        "size": 1,
+        "common_keywords": [
+          "Reference",
+          "amount",
+          "Amount",
+          "reference",
+          "Alice Brown\nPayment Method",
+          "receipt",
+          "Check",
+          "customer",
+          "payment",
+          "Customer"
+        ],
+        "common_values": {
+          "dates": "01/18/2024",
+          "invoice_numbers": "Date",
+          "customer_id": "Alice"
+        }
+      }
+    }
+  ]
+}

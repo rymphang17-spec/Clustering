@@ -1,0 +1,101 @@
+============================================================
+SCANNED FILE ORGANIZER - CLUSTERING REPORT
+Generated: 2026-05-02 11:08:45
+============================================================
+
+Total Clusters: 8
+Total Files: 20
+
+
+Cluster 0: Invoice erence - Date 01/10/2024
+----------------------------------------
+Files: 4
+Common Fields:
+  - dates: 01/10/2024
+  - invoice_numbers: erence
+  - amounts: $0
+
+Files in cluster:
+  • contract_001.png
+  • contract_002.png
+  • contract_003.png
+  • contract_004.png
+
+Cluster 1: Invoice INV-2024-0 - Customer omer - Date 02/18/2024
+----------------------------------------
+Files: 6
+Common Fields:
+  - dates: 02/18/2024
+  - invoice_numbers: INV-2024-001
+  - customer_id: omer
+  - po_number: ration
+
+Files in cluster:
+  • invoice_001.png
+  • invoice_002.png
+  • invoice_003.png
+  • invoice_004.png
+  • invoice_005.png
+  • invoice_006.png
+
+Cluster 2: Date 05/15/1980
+----------------------------------------
+Files: 1
+Common Fields:
+  - dates: 05/15/1980
+
+Files in cluster:
+  • medical_001.png
+
+Cluster 3: Date 03/22/1975
+----------------------------------------
+Files: 1
+Common Fields:
+  - dates: 03/22/1975
+
+Files in cluster:
+  • medical_002.png
+
+Cluster 4: Invoice erence - Date 01/15/2024
+----------------------------------------
+Files: 1
+Common Fields:
+  - dates: 01/15/2024
+  - invoice_numbers: erence
+
+Files in cluster:
+  • medical_003.png
+
+Cluster 5: Date 01/10/2024
+----------------------------------------
+Files: 1
+Common Fields:
+  - dates: 01/10/2024
+  - po_number: ration
+
+Files in cluster:
+  • po_001.png
+
+Cluster 6: Date 01/11/2024
+----------------------------------------
+Files: 2
+Common Fields:
+  - dates: 01/11/2024
+
+Files in cluster:
+  • po_002.png
+  • po_003.png
+
+Cluster 7: Invoice Date - Customer John - Date 01/15/2024
+----------------------------------------
+Files: 4
+Common Fields:
+  - dates: 01/15/2024
+  - invoice_numbers: Date
+  - customer_id: John
+
+Files in cluster:
+  • receipt_001.png
+  • receipt_002.png
+  • receipt_003.png
+  • receipt_004.png

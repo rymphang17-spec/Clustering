@@ -1,0 +1,196 @@
+============================================================
+SCANNED FILE ORGANIZER - CLUSTERING REPORT
+Generated: 2026-05-02 11:08:31
+============================================================
+
+Total Clusters: 18
+Total Files: 20
+
+
+Cluster 0: Invoice erence - Date 01/10/2024
+----------------------------------------
+Files: 2
+Common Fields:
+  - dates: 01/10/2024
+  - invoice_numbers: erence
+  - amounts: $0
+
+Files in cluster:
+  • contract_001.png
+  • contract_002.png
+
+Cluster 1: Invoice erence - Date 01/12/2024
+----------------------------------------
+Files: 1
+Common Fields:
+  - dates: 01/12/2024
+  - invoice_numbers: erence
+
+Files in cluster:
+  • contract_003.png
+
+Cluster 2: Invoice erence - Date 01/14/2024
+----------------------------------------
+Files: 1
+Common Fields:
+  - dates: 01/14/2024
+  - invoice_numbers: erence
+
+Files in cluster:
+  • contract_004.png
+
+Cluster 3: Invoice INV-2024-0 - Customer omer - Date 01/15/2024
+----------------------------------------
+Files: 2
+Common Fields:
+  - dates: 01/15/2024
+  - invoice_numbers: INV-2024-001
+  - customer_id: omer
+  - po_number: ration
+
+Files in cluster:
+  • invoice_001.png
+  • invoice_005.png
+
+Cluster 4: Invoice INV-2024-0 - Customer omer - Date 01/16/2024
+----------------------------------------
+Files: 1
+Common Fields:
+  - dates: 01/16/2024
+  - invoice_numbers: INV-2024-002
+  - customer_id: omer
+
+Files in cluster:
+  • invoice_002.png
+
+Cluster 5: Customer Tech - Date 01/17/2024
+----------------------------------------
+Files: 1
+Common Fields:
+  - dates: 01/17/2024
+  - customer_id: Tech
+
+Files in cluster:
+  • invoice_003.png
+
+Cluster 6: Invoice INV-2024-0 - Customer Global - Date 01/18/2024
+----------------------------------------
+Files: 1
+Common Fields:
+  - dates: 01/18/2024
+  - invoice_numbers: INV-2024-004
+  - customer_id: Global
+
+Files in cluster:
+  • invoice_004.png
+
+Cluster 7: Invoice INV-2024-0 - Customer omer - Date 01/20/2024
+----------------------------------------
+Files: 1
+Common Fields:
+  - dates: 01/20/2024
+  - invoice_numbers: INV-2024-008
+  - customer_id: omer
+
+Files in cluster:
+  • invoice_006.png
+
+Cluster 8: Date 05/15/1980
+----------------------------------------
+Files: 1
+Common Fields:
+  - dates: 05/15/1980
+
+Files in cluster:
+  • medical_001.png
+
+Cluster 9: Date 03/22/1975
+----------------------------------------
+Files: 1
+Common Fields:
+  - dates: 03/22/1975
+
+Files in cluster:
+  • medical_002.png
+
+Cluster 10: Invoice erence - Date 01/15/2024
+----------------------------------------
+Files: 1
+Common Fields:
+  - dates: 01/15/2024
+  - invoice_numbers: erence
+
+Files in cluster:
+  • medical_003.png
+
+Cluster 11: Date 01/10/2024
+----------------------------------------
+Files: 1
+Common Fields:
+  - dates: 01/10/2024
+  - po_number: ration
+
+Files in cluster:
+  • po_001.png
+
+Cluster 12: Date 01/11/2024
+----------------------------------------
+Files: 1
+Common Fields:
+  - dates: 01/11/2024
+
+Files in cluster:
+  • po_002.png
+
+Cluster 13: Date 01/12/2024
+----------------------------------------
+Files: 1
+Common Fields:
+  - dates: 01/12/2024
+
+Files in cluster:
+  • po_003.png
+
+Cluster 14: Invoice Date - Customer John - Date 01/15/2024
+----------------------------------------
+Files: 1
+Common Fields:
+  - dates: 01/15/2024
+  - invoice_numbers: Date
+  - customer_id: John
+
+Files in cluster:
+  • receipt_001.png
+
+Cluster 15: Invoice Date - Customer Jane - Date 01/16/2024
+----------------------------------------
+Files: 1
+Common Fields:
+  - dates: 01/16/2024
+  - invoice_numbers: Date
+  - customer_id: Jane
+
+Files in cluster:
+  • receipt_002.png
+
+Cluster 16: Invoice Date - Customer omer - Date 01/17/2024
+----------------------------------------
+Files: 1
+Common Fields:
+  - dates: 01/17/2024
+  - invoice_numbers: Date
+  - customer_id: omer
+
+Files in cluster:
+  • receipt_003.png
+
+Cluster 17: Invoice Date - Customer Alice - Date 01/18/2024
+----------------------------------------
+Files: 1
+Common Fields:
+  - dates: 01/18/2024
+  - invoice_numbers: Date
+  - customer_id: Alice
+
+Files in cluster:
+  • receipt_004.png
